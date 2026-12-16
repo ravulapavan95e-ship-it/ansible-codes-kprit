@@ -1,0 +1,9 @@
+---
+- name: sample playbook
+  hosts: all
+  become: yes
+  tasks:
+    - name: install apache web server
+      ansible.builtin.yum:
+        name: httpd
+        state: present
