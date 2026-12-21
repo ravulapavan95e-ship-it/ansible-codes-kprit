@@ -1,0 +1,9 @@
+---
+- name: this pb on usecase of dnf
+  hosts: all
+  become: yes
+  tasks:
+    - name: install apache web server
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
