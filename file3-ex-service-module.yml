@@ -1,0 +1,14 @@
+---
+- name: pb on usecase of service module
+  hosts: all
+  become: yes
+  tasks:
+    - name: install apache web server
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+    - name: start apache web server
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
